@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Oscilador armónico cuántico</title>
+    <link rel="stylesheet" href="/icons/lucide.css" />
+    <link rel="stylesheet" href="/katex/katex.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="/plotly/plotly.min.js"></script>
+    <script defer src="/es.js"></script>
+    <script defer src="/katex/katex.min.js"></script>
+    <script defer src="/katex/contrib/auto-render.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap flex">
+        <svg width="50" height="50" viewBox="0 0 50 50" aria-hidden="true">
+          <rect width="50" height="50" rx="13" fill="#102e50" />
+          <path
+            stroke="#4ae0ce"
+            stroke-width="2.5"
+            fill="none"
+            d="M5 25Q11 25 14 32C21 49 20 1 26 10S31 49 37 31Q40 25 45 25"
+          />
+          <path
+            stroke="white"
+            opacity=".75"
+            fill="none"
+            d="M5 25Q14 25 17 18T25 26T34 31T45 25"
+          />
+        </svg>
+        <div>
+          <h1>Oscilador armónico cuántico</h1>
+          <div class="subtitle">
+            Simulador interactivo de evolución temporal y perturbaciones
+          </div>
+        </div>
+        <button id="read">
+          <i class="icon-book-open"></i>Fundamentos teóricos
+        </button>
+      </div>
+    </header>
+    <div class="wrap dashboard">
+      <form id="config" class="card">
+        <h2><i class="icon-sliders-horizontal"></i>Configuración</h2>
+        <section>
+          <label>Modelo del oscilador</label>
+          <div class="switch">
+            <label
+              ><input type="radio" name="model" checked />Sin
+              perturbación</label
+            ><label
+              ><input id="pert" type="radio" name="model" />Con
+              perturbación</label
+            >
+          </div>
+          <div class="pair">
+            <label
+              >Frecuencia ω<input
+                id="omega"
+                required
+                value="1"
+                inputmode="decimal" /></label
+            ><label
+              >Ciclos<input
+                id="cycles"
+                required
+                type="number"
+                min="1"
+                max="12"
+                value="2"
+            /></label>
+          </div>
+          <div id="params" hidden>
+            <div class="pair">
+              <label
+                >Potencia b<input
+                  id="power"
+                  type="number"
+                  required
+                  min="3"
+                  max="15"
+                  value="4" /></label
+              ><label
+                >Intensidad α<input
+                  id="alpha"
+                  required
+                  value="0,005"
+                  inputmode="decimal"
+              /></label>
+            </div>
+            <small>b de 3 a 15 · 0 ≤ α &lt; 1</small><small id="lambda"></small>
+            <div id="risk"></div>
+          </div>
+        </section>
+        <section>
+          <div class="flex">
+            <h3>Estados cuánticos</h3>
+            <div class="step">
+              <button type="button" id="minus" title="Quitar estado">−</button
+              ><input
+                type="number"
+                id="count"
+                aria-label="Cantidad de estados"
+                value="3"
+                min="1"
+                required
+              /><button type="button" id="plus" title="Añadir estado">+</button>
+            </div>
+          </div>
+          <div class="row labels">
+            <span>n</span><span>Prob. (%)</span><span>Fase (rad)</span>
+          </div>
+          <div id="rows"></div>
+          <div id="sum"></div>
+          <small
+            >La última probabilidad se completa automáticamente. Para n = 0, φ =
+            0.</small
+          >
+        </section>
+        <section>
+          <button class="primary" id="run">
+            <i class="icon-play"></i>Simular
+          </button>
+          <button id="reset" type="button">
+            <i class="icon-rotate-ccw"></i>Restablecer
+          </button>
+          <div id="status" role="status"></div>
+        </section>
+        <footer>Unidades naturales · m = ℏ = 1</footer>
+      </form>
+      <main>
+        <div id="alerts" role="alert"></div>
+        <div id="metrics"></div>
+        <div class="card player">
+          <div class="flex">
+            <h3><i class="icon-timer"></i>Control temporal</h3>
+            <div id="time"></div>
+          </div>
+          <div class="transport">
+            <button id="restart" title="Reiniciar">
+              <i class="icon-rotate-ccw"></i>
+            </button>
+            <button id="prev" title="Retroceder">
+              <i class="icon-step-back"></i>
+            </button>
+            <button id="play" class="primary" title="Reproducir">
+              <i class="icon-play"></i>
+            </button>
+            <button id="next" title="Avanzar">
+              <i class="icon-step-forward"></i>
+            </button>
+            <input
+              id="slider"
+              type="range"
+              min="0"
+              value="0"
+              aria-label="Tiempo físico"
+            />
+            <select id="speed" aria-label="Velocidad">
+              <option value=".25">0,25×</option>
+              <option value=".5">0,5×</option>
+              <option selected value="1">1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+            </select>
+            <label><input type="checkbox" id="loop" checked /> Repetir</label>
+          </div>
+        </div>
+        <div class="flex heading">
+          <h2>Evolución temporal</h2>
+          <span id="badge"></span>
+        </div>
+        <div class="grid" id="graphs"></div>
+        <h2 class="heading">Condiciones iniciales</h2>
+        <div class="grid" id="initial"></div>
+        <h2 class="heading">Resultados científicos</h2>
+        <div id="results" class="grid"></div>
+      </main>
+    </div>
+    <dialog id="theory">
+      <button id="closeTheory">Cerrar ×</button>
+      <h2>Fundamentos teóricos</h2>
+      <div id="lesson"></div>
+    </dialog>
+  </body>
+</html>

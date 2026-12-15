@@ -1,0 +1,17 @@
+﻿<h3>Un sistema confinado</h3>
+<p>Una fuerza proporcional al desplazamiento y dirigida al equilibrio produce un potencial parabólico. En unidades naturales \(m=\hbar=1\), el Hamiltoniano y los niveles permitidos son</p>
+\[H_0=\frac{p^2}{2}+\frac{\omega^2 x^2}{2},\qquad E_n^{(0)}=\omega(n+1/2).\]
+<p>El entero \(n\ge0\) identifica un estado de energía definida. Incluso en el fundamental queda energía de punto cero. El periodo de referencia es \(T=2\pi/\omega\).</p>
+<h3>Superposición y medida</h3>
+<p>Cada probabilidad, expresada aquí como fracción, fija el peso de un estado. Las fases relativas controlan la interferencia.</p>
+\[\Psi(x,0)=\sum_n\sqrt{P_n}\,e^{i\phi_n}\psi_n(x)\]
+<p>El área bajo \(|\Psi(x,t)|^2\) en un intervalo da la probabilidad de encontrar allí la partícula. La integral total debe ser uno. Las curvas real e imaginaria muestran información de fase que la densidad no revela.</p>
+<p>La dispersión \(\Delta A=\sqrt{\langle A^2\rangle-\langle A\rangle^2}\) mide el ancho de la distribución. Heisenberg exige \(\Delta x\,\Delta p\ge\hbar/2\).</p>
+<h3>Perturbación y evolución</h3>
+\[H=H_0+H_1,\quad H_1=\lambda x^b,\quad \lambda=\alpha\,\omega^{1+b/2}\]
+<p>La intensidad adimensional α fija el peso de la potencia en la coordenada escalada. λ lo expresa en la posición original. Un α pequeño puede tener efectos grandes para niveles o potencias altos.</p>
+<p>Desde el mismo estado inicial, cada modelo aplica su propio propagador \(e^{-iH_jt/\hbar}\), con \(H_j\) igual a \(H_0\) o a \(H\). En la evolución perturbada se evalúan ambos términos sobre el mismo estado. La suma de las energías medias se conserva porque H no depende del tiempo.</p>
+<h3>¿Cuándo regresa el estado?</h3>
+<p>La fidelidad \(F(t)=|\langle\Psi(0)|\Psi(t)\rangle|^2\) vale uno en un retorno hasta fase global. Tras T el oscilador armónico adquiere un signo menos. La perturbación puede romper la separación uniforme de energías y la periodicidad exacta. Repetir la animación solo reinicia el reloj visual.</p>
+<h3>Alcance numérico</h3>
+<p>La base armónica truncada, la ventana de posición y el muestreo temporal pueden ocultar estructura o retornos. Compara la norma, la deriva energética y la diferencia al ampliar la base. Una energía estable por sí sola no garantiza convergencia. Para b impar y α positivo el potencial no está acotado inferiormente y la interpretación es local.</p>

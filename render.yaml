@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: oscilador-armonico-cuantico
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: python -m pip install -r requirements.txt && npm ci --omit=dev
+    startCommand: python -m uvicorn backend.api:app --host 0.0.0.0 --port "$PORT" --workers 1
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.14.6"
+      - key: NODE_VERSION
+        value: "24.18.0"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
